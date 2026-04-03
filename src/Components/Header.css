@@ -1,0 +1,140 @@
+@reference "../index.css";
+
+/* ── Base state: at the top of the page ───────────────────────── */
+.main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;
+
+  /* Transparent at top */
+  background: transparent;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  border-bottom: 1px solid transparent;
+  box-shadow: none;
+
+  transition:
+    background 0.4s ease,
+    backdrop-filter 0.4s ease,
+    -webkit-backdrop-filter 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* ── Scrolled state: frosted glass kicks in ───────────────────── */
+.main-header.scrolled {
+  background: rgba(255, 255, 255, 0.2);
+  /* background: var(--header-bg); */
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow:
+    0 1px 0 var(--border-subtle),
+    0 4px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Extra depth shadow in dark mode */
+[data-theme="dark"] .main-header.scrolled {
+  background: rgba(0, 0, 0, 0.25);
+  box-shadow:
+    0 1px 0 rgba(78, 75, 78, 0.4),
+    0 4px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* ── Inner layout ─────────────────────────────────────────────── */
+.header-flex {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  height: 5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ── Logo ─────────────────────────────────────────────────────── */
+.logo-text {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  transition: color 0.35s ease;
+}
+
+.logo-accent {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: 0.05em;
+  color: var(--color-deep-space-blue-500);
+}
+
+/* ── Nav ──────────────────────────────────────────────────────── */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-menu a {
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+
+.nav-menu a:hover {
+  color: var(--color-deep-space-blue-500);
+  background: var(--icon-bg);
+}
+
+/* ── Theme toggle ─────────────────────────────────────────────── */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: "Rajdhani", sans-serif;
+  font-weight: 700;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition:
+    border-color 0.25s ease,
+    color 0.25s ease,
+    background 0.25s ease;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  border-color: var(--color-deep-space-blue-500);
+  color: var(--color-deep-space-blue-500);
+  background: var(--icon-bg);
+}
+
+/* ── Responsive label ─────────────────────────────────────────── */
+.toggle-label {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .toggle-label {
+    display: inline;
+  }
+}

@@ -1,0 +1,315 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600&family=Rajdhani:wght@600;700&family=Share+Tech+Mono&display=swap');
+
+/* ═══════════════════════════════════════════════════════════════════
+   FULL COLOR PALETTES
+   ═══════════════════════════════════════════════════════════════════ */
+:root {
+
+  /* ── LIGHT PALETTE ─────────────────────────────────────────────── */
+
+  /* Slate Grey */
+  --color-slate-grey-50:  #f0f3f4;
+  --color-slate-grey-100: #e1e7ea;
+  --color-slate-grey-200: #c3ced5;
+  --color-slate-grey-300: #a5b6c0;
+  --color-slate-grey-400: #889daa;
+  --color-slate-grey-500: #6a8595;
+  --color-slate-grey-600: #556a77;
+  --color-slate-grey-700: #3f505a;
+  --color-slate-grey-800: #2a353c;
+  --color-slate-grey-900: #151b1e;
+  --color-slate-grey-950: #0f1315;
+
+  /* Smoky Rose */
+  --color-smoky-rose-50:  #f4f0f0;
+  --color-smoky-rose-100: #eae2e1;
+  --color-smoky-rose-200: #d5c5c3;
+  --color-smoky-rose-300: #c0a8a5;
+  --color-smoky-rose-400: #aa8b88;
+  --color-smoky-rose-500: #956d6a;
+  --color-smoky-rose-600: #775855;
+  --color-smoky-rose-700: #5a423f;
+  --color-smoky-rose-800: #3c2c2a;
+  --color-smoky-rose-900: #1e1615;
+  --color-smoky-rose-950: #150f0f;
+
+  /* Deep Space Blue */
+  --color-deep-space-blue-50:  #edf3f8;
+  --color-deep-space-blue-100: #dbe7f0;
+  --color-deep-space-blue-200: #b6cee2;
+  --color-deep-space-blue-300: #92b6d3;
+  --color-deep-space-blue-400: #6d9dc5;
+  --color-deep-space-blue-500: #4985b6;
+  --color-deep-space-blue-600: #3a6a92;
+  --color-deep-space-blue-700: #2c506d;
+  --color-deep-space-blue-800: #1d3549;
+  --color-deep-space-blue-900: #0f1b24;
+  --color-deep-space-blue-950: #0a131a;
+
+  /* White Smoke */
+  --color-white-smoke-50:  #f1f4f1;
+  --color-white-smoke-100: #e3e8e3;
+  --color-white-smoke-200: #c7d1c7;
+  --color-white-smoke-300: #abbaab;
+  --color-white-smoke-400: #8fa38f;
+  --color-white-smoke-500: #738c73;
+  --color-white-smoke-600: #5c705c;
+  --color-white-smoke-700: #455445;
+  --color-white-smoke-800: #2e382e;
+  --color-white-smoke-900: #171c17;
+  --color-white-smoke-950: #101410;
+
+  /* Lavender Veil */
+  --color-lavender-veil-50:  #f1ecf8;
+  --color-lavender-veil-100: #e4daf1;
+  --color-lavender-veil-200: #c9b4e4;
+  --color-lavender-veil-300: #ae8fd6;
+  --color-lavender-veil-400: #9369c9;
+  --color-lavender-veil-500: #7844bb;
+  --color-lavender-veil-600: #603696;
+  --color-lavender-veil-700: #482970;
+  --color-lavender-veil-800: #301b4b;
+  --color-lavender-veil-900: #180e25;
+  --color-lavender-veil-950: #11091a;
+
+  /* ── DARK PALETTE ──────────────────────────────────────────────── */
+
+  /* Onyx */
+  --color-onyx-50:  #f3f2f3;
+  --color-onyx-100: #e6e5e6;
+  --color-onyx-200: #cdcbcd;
+  --color-onyx-300: #b4b1b4;
+  --color-onyx-400: #9b979b;
+  --color-onyx-500: #827d82;
+  --color-onyx-600: #686468;
+  --color-onyx-700: #4e4b4e;
+  --color-onyx-800: #343234;
+  --color-onyx-900: #1a191a;
+  --color-onyx-950: #121112;
+
+  /* Pitch Black */
+  --color-pitch-black-50:  #f4f1f1;
+  --color-pitch-black-100: #e8e3e3;
+  --color-pitch-black-200: #d2c6c6;
+  --color-pitch-black-300: #bbaaaa;
+  --color-pitch-black-400: #a48e8e;
+  --color-pitch-black-500: #8e7171;
+  --color-pitch-black-600: #715b5b;
+  --color-pitch-black-700: #554444;
+  --color-pitch-black-800: #392d2d;
+  --color-pitch-black-900: #1c1717;
+  --color-pitch-black-950: #141010;
+
+  /* Black */
+  --color-black-50:  #f3f1f3;
+  --color-black-100: #e8e3e8;
+  --color-black-200: #d0c8d0;
+  --color-black-300: #b9acb9;
+  --color-black-400: #a191a1;
+  --color-black-500: #8a758a;
+  --color-black-600: #6e5e6e;
+  --color-black-700: #534653;
+  --color-black-800: #372f37;
+  --color-black-900: #1c171c;
+  --color-black-950: #131013;
+
+  /* Shadow Grey (mauve tones — second definition per spec) */
+  --color-shadow-grey-50:  #f5f0f3;
+  --color-shadow-grey-100: #eae1e6;
+  --color-shadow-grey-200: #d6c2ce;
+  --color-shadow-grey-300: #c1a4b5;
+  --color-shadow-grey-400: #ac869d;
+  --color-shadow-grey-500: #986784;
+  --color-shadow-grey-600: #79536a;
+  --color-shadow-grey-700: #5b3e4f;
+  --color-shadow-grey-800: #3d2935;
+  --color-shadow-grey-900: #1e151a;
+  --color-shadow-grey-950: #150e13;
+
+  /* ── SHARED ACCENT GRADIENT (accent colors unchanged across themes) */
+  --grad-accent: linear-gradient(135deg,
+    var(--color-deep-space-blue-500) 0%,
+    var(--color-lavender-veil-500)  100%);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   DARK THEME  (default)
+   Palette: Onyx · Pitch Black · Black · Shadow Grey
+   ═══════════════════════════════════════════════════════════════════ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ── Surfaces ── */
+  --bg-base:            var(--color-onyx-950);           /* #121112 */
+  --bg-surface:         var(--color-onyx-900);           /* #1a191a */
+  --bg-elevated:        var(--color-onyx-800);           /* #343234 */
+  --bg-alt:             var(--color-pitch-black-900);    /* #1c1717 */
+
+  /* ── Borders ── */
+  --border-color:       var(--color-onyx-800);           /* #343234 */
+  --border-subtle:      var(--color-onyx-700);           /* #4e4b4e */
+
+  /* ── Text ── */
+  --text-primary:       var(--color-onyx-50);            /* #f3f2f3 */
+  --text-secondary:     var(--color-onyx-300);           /* #b4b1b4 */
+  --text-muted:         var(--color-onyx-500);           /* #827d82 */
+
+  /* ── Glass panels ── */
+  --glass-bg:           rgba(26, 25, 26, 0.80);
+  --glass-border:       rgba(52, 50, 52, 0.85);
+
+  /* ── Header ── */
+  --header-bg:          rgba(18, 17, 18, 0.94);
+
+  /* ── Hero radial glow ── */
+  --hero-radial: radial-gradient(
+    ellipse at 50% -10%,
+    rgba(73,  133, 182, 0.18) 0%,
+    rgba(120,  68, 187, 0.08) 40%,
+    transparent 70%
+  );
+
+  /* ── Icon tint bg ── */
+  --icon-bg:            rgba(73, 133, 182, 0.10);
+
+  /* ── Alternating section ── */
+  --section-alt:        var(--color-pitch-black-900);
+
+  /* ── Contact section gradient ── */
+  --grad-contact: linear-gradient(
+    160deg,
+    var(--color-black-950)        0%,
+    var(--color-shadow-grey-900) 55%,
+    var(--color-pitch-black-950) 100%
+  );
+
+  /* ── Contact card / fields ── */
+  --contact-card-bg:     rgba(19, 16, 19, 0.75);
+  --contact-card-border: rgba(55, 47, 55, 0.80);
+  --contact-field-bg:    rgba(12, 10, 12, 0.70);
+  --contact-field-border:rgba(52, 50, 52, 0.90);
+  --contact-text:        var(--color-onyx-100);
+  --contact-placeholder: rgba(180, 177, 180, 0.35);
+  --status-bg:           rgba(19, 16, 19, 0.85);
+  --status-border:       rgba(78, 75, 78, 0.70);
+  --status-text-color:   rgba(180, 177, 180, 0.55);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIGHT THEME
+   Palette: Slate Grey · Smoky Rose · Deep Space Blue ·
+            White Smoke · Lavender Veil
+   ═══════════════════════════════════════════════════════════════════ */
+[data-theme="light"] {
+  color-scheme: light;
+
+  /* ── Surfaces ── */
+  --bg-base:            var(--color-slate-grey-50);      /* #f0f3f4 */
+  --bg-surface:         #ffffff;
+  --bg-elevated:        var(--color-slate-grey-100);     /* #e1e7ea */
+  --bg-alt:             var(--color-white-smoke-50);     /* #f1f4f1 */
+
+  /* ── Borders ── */
+  --border-color:       var(--color-slate-grey-200);     /* #c3ced5 */
+  --border-subtle:      var(--color-slate-grey-100);     /* #e1e7ea */
+
+  /* ── Text ── */
+  --text-primary:       var(--color-slate-grey-900);     /* #151b1e */
+  --text-secondary:     var(--color-slate-grey-700);     /* #3f505a */
+  --text-muted:         var(--color-slate-grey-500);     /* #6a8595 */
+
+  /* ── Glass panels ── */
+  --glass-bg:           rgba(255, 255, 255, 0.85);
+  --glass-border:       rgba(195, 206, 213, 0.75);
+
+  /* ── Header ── */
+  --header-bg:          rgba(255, 255, 255, 0.93);
+
+  /* ── Hero radial glow ── */
+  --hero-radial: radial-gradient(
+    ellipse at 50% -10%,
+    var(--color-deep-space-blue-100) 0%,
+    var(--color-lavender-veil-100)  35%,
+    var(--color-slate-grey-50)      70%
+  );
+
+  /* ── Icon tint bg ── */
+  --icon-bg:            var(--color-deep-space-blue-50); /* #edf3f8 */
+
+  /* ── Alternating section ── */
+  --section-alt:        var(--color-white-smoke-50);
+
+  /* ── Contact section gradient ── */
+  --grad-contact: linear-gradient(
+    160deg,
+    var(--color-deep-space-blue-900)  0%,
+    var(--color-slate-grey-800)      50%,
+    var(--color-lavender-veil-900)  100%
+  );
+
+  /* ── Contact card / fields (always dark inside the contact banner) ── */
+  --contact-card-bg:     rgba(15, 27, 36, 0.72);
+  --contact-card-border: rgba(44, 80, 109, 0.50);
+  --contact-field-bg:    rgba(10, 19, 26, 0.55);
+  --contact-field-border:rgba(58, 106, 146, 0.45);
+  --contact-text:        var(--color-deep-space-blue-50);
+  --contact-placeholder: rgba(219, 231, 240, 0.45);
+  --status-bg:           rgba(10, 19, 26, 0.80);
+  --status-border:       rgba(44, 80, 109, 0.55);
+  --status-text-color:   rgba(219, 231, 240, 0.60);
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   BASE STYLES
+   ═══════════════════════════════════════════════════════════════════ */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Exo 2', sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════
+   GLOBAL UTILITY CLASSES
+   ═══════════════════════════════════════════════════════════════════ */
+.section-container {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+}
+
+.heading-cyber {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.025em;
+}
+
+.tech-mono {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  transition: border-color 0.3s ease, transform 0.3s ease,
+              box-shadow 0.3s ease, background 0.35s ease;
+}

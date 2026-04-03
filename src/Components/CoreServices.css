@@ -1,0 +1,56 @@
+@reference "../index.css";
+
+.services-section {
+  /* No vertical padding here — .section-container inside already provides 5rem top/bottom */
+  background: var(--bg-alt);
+  transition: background 0.35s ease;
+}
+
+.grid-container {
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.service-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.service-card:hover {
+  border-color: var(--color-deep-space-blue-500);
+  transform: translateY(-0.5rem);
+  box-shadow: 0 20px 40px rgba(73, 133, 182, 0.15);
+}
+
+.icon-box {
+  margin-bottom: 1.5rem;
+  font-size: 1.875rem;
+  color: var(--color-deep-space-blue-500);
+  transition: color 0.3s ease;
+}
+
+.service-card:hover .icon-box {
+  color: var(--color-lavender-veil-500);
+}
+
+.service-desc {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+/* Heading within core service cards inherits heading-cyber */
+.service-card h3 {
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}

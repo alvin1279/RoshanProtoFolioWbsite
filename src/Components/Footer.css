@@ -1,0 +1,55 @@
+@reference "../index.css";
+
+.main-footer {
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--border-color);
+  background: var(--bg-base);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-inner {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.footer-logo-text {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  transition: color 0.3s ease;
+}
+
+.footer-logo-accent {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--color-deep-space-blue-500);
+  letter-spacing: 0.05em;
+}
+
+.footer-tagline {
+  color: var(--color-deep-space-blue-500);
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  opacity: 0.6;
+  transition: color 0.3s ease;
+}
