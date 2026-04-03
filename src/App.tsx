@@ -19,8 +19,8 @@ export default function App() {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () =>
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  // const toggleTheme = () =>
+  //   setTheme((prev) => (prev === "dark" ? "light" : "dark"));
 
   return (
     <div className="app-wrapper">
