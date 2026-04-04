@@ -37,6 +37,13 @@ export default function Header() {
           <span className="logo-accent">SECUTECH</span>
         </div>
 
+
+        <nav className={`nav-menu ${menuOpen ? "open" : ""}`}>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#services" onClick={closeMenu}>Services</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
+        </nav>
         {/* Mobile Controls: Theme + Hamburger */}
         <div className="mobile-actions">
           <button className="theme-toggle" onClick={toggleTheme} aria-label="Toggle Theme">
@@ -58,13 +65,6 @@ export default function Header() {
             <span></span>
           </button>
         </div>
-
-        <nav className={`nav-menu ${menuOpen ? "open" : ""}`}>
-          <a href="#home" onClick={closeMenu}>Home</a>
-          <a href="#services" onClick={closeMenu}>Services</a>
-          <a href="#about" onClick={closeMenu}>About</a>
-          <a href="#contact" onClick={closeMenu}>Contact</a>
-        </nav>
       </div>
     </header>
   );
