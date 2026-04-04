@@ -6,7 +6,7 @@
   align-items: center;
   justify-content: center;
   position: relative;
-  padding-top: 5rem; /* offset fixed header */
+  padding-top: 5rem;
   background: var(--hero-radial), var(--bg-base);
   transition: background 0.3s ease;
 }

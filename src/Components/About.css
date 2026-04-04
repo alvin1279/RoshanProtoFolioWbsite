@@ -77,10 +77,3 @@
   border-radius: 0.5rem;
   transition: border-color 0.3s ease;
 }
-
-.visual-overlay img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 0.375rem;
-}

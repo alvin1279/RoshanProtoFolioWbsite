@@ -1,7 +1,6 @@
 @reference "../index.css";
 
 .services-section {
-  /* No vertical padding here — .section-container inside already provides 5rem top/bottom */
   background: var(--bg-alt);
   transition: background 0.35s ease;
 }
@@ -49,7 +48,6 @@
   transition: color 0.3s ease;
 }
 
-/* Heading within core service cards inherits heading-cyber */
 .service-card h3 {
   color: var(--text-primary);
   transition: color 0.3s ease;

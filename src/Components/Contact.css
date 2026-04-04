@@ -6,7 +6,6 @@
   position: relative;
 }
 
-/* Header */
 .contact-header {
   text-align: center;
   margin-bottom: 3rem;
@@ -32,7 +31,6 @@
   font-size: 1rem;
 }
 
-/* Layout */
 .contact-body {
   display: grid;
   grid-template-columns: 1fr;
@@ -48,7 +46,6 @@
   }
 }
 
-/* Form card */
 .contact-form-card {
   background: var(--contact-card-bg);
   backdrop-filter: blur(16px);
@@ -61,7 +58,7 @@
 .contact-form-inner {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;  /* single source of truth for spacing between all form elements */
+  gap: 0.875rem; 
 }
 
 .contact-row {
@@ -74,7 +71,6 @@
   .contact-row { grid-template-columns: 1fr; }
 }
 
-/* Input */
 .contact-field {
   width: 100%;
   background: var(--contact-field-bg);
@@ -85,7 +81,7 @@
   font-family: 'Exo 2', sans-serif;
   font-size: 0.9rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .contact-field::placeholder {
@@ -102,7 +98,6 @@
   min-height: 140px;
 }
 
-/* Submit */
 .submit-btn {
   background: var(--grad-accent);
   width: 100%;
@@ -124,7 +119,6 @@
   transform: translateY(-1px);
 }
 
-/* Status badge */
 .status-badge {
   margin-top: 1.25rem;
   display: inline-flex;
@@ -154,7 +148,6 @@
   color: var(--status-text-color);
 }
 
-/* Info column */
 .contact-info {
   display: flex;
   flex-direction: column;

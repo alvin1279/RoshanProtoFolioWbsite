@@ -1,7 +1,5 @@
 @reference "../index.css";
-/*  */
 
-/* Services section wrapper — no vertical padding, .services-container handles horizontal */
 .services-section {
   background: var(--bg-base);
   transition: background 0.35s ease;
@@ -10,7 +8,7 @@
 .services-container {
   max-width: 80rem;
   margin: 0 auto;
-  padding: 5rem 1.5rem; /* single source of spacing */
+  padding: 5rem 1.5rem;
 }
 
 .section-title {
@@ -25,7 +23,6 @@
   transition: color 0.3s ease;
 }
 
-/* Grid */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(1, 1fr);
@@ -40,7 +37,6 @@
   .card-grid { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* Card — Fixed: was "glass-card" (non-existent), now uses glass-panel styles inline */
 .service-card {
   background: var(--glass-bg);
   backdrop-filter: blur(12px);
@@ -56,26 +52,21 @@
 }
 
 .service-card:hover {
-  /* Fixed: was var(--space-blue-500) — correct name is --color-deep-space-blue-500 */
   border-color: var(--color-deep-space-blue-500);
   box-shadow: 0 20px 40px rgba(73, 133, 182, 0.15);
   transform: translateY(-0.5rem);
 }
 
-/* Icon box */
 .card-icon-container {
   margin-bottom: 1.5rem;
   padding: 1rem;
   border-radius: 0.75rem;
-  /* Fixed: was var(--accent) — use semantic token */
   color: var(--color-deep-space-blue-500);
-  /* Fixed: was var(--icon-bg) inline, now using theme token */
   background: var(--icon-bg);
   transition: background 0.3s ease, color 0.3s ease;
 }
 
 .service-card:hover .card-icon-container {
-  /* Fixed: was var(--grad-linear) — correct name is --grad-accent */
   background: var(--grad-accent);
   color: #ffffff;
 }

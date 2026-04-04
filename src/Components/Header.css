@@ -1,6 +1,5 @@
 @reference "../index.css";
 
-/* ── Base state: at the top of the page ───────────────────────── */
 .main-header {
   position: fixed;
   top: 0;
@@ -14,23 +13,20 @@
   transition: all 0.4s ease;
 }
 
-/* ── Scrolled state: frosted glass ───────────────────────────── */
 .main-header.scrolled {
-  /* Using your palette variables */
-  background: rgba(255, 255, 255, 0.2); 
+  background: rgba(255, 255, 255, 0.6); 
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid var(--color-slate-grey-100);
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.05);
 }
 
 [data-theme="dark"] .main-header.scrolled {
-  background: rgba(15, 19, 21, 0.7); /* Using Slate 950 with alpha */
-  border-bottom: 1px solid var(--color-slate-grey-800);
-  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.45);
+  background: rgba(11, 14, 20, 0.8); /* Midnight Indigo */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
 }
 
-/* ── Inner layout ─────────────────────────────────────────────── */
 .header-flex {
   max-width: 80rem;
   margin: 0 auto;
@@ -41,18 +37,13 @@
   justify-content: space-between;
 }
 
-/* ── Logo ─────────────────────────────────────────────────────── */
 .logo-text {
   font-family: "Rajdhani", sans-serif;
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: 0.05em;
-  color: var(--color-slate-grey-950);
+  color: var(--text-primary);
   transition: color 0.35s ease;
-}
-
-[data-theme="dark"] .logo-text {
-  color: white;
 }
 
 .logo-accent {
@@ -62,7 +53,6 @@
   color: var(--color-deep-space-blue-500);
 }
 
-/* ── Nav ──────────────────────────────────────────────────────── */
 .nav-menu {
   display: flex;
   align-items: center;
@@ -75,31 +65,26 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--color-slate-grey-800);
+  color: var(--text-secondary);
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
   transition: all 0.2s ease;
 }
 
-[data-theme="dark"] .nav-menu a {
-  color: var(--color-slate-grey-100);
-}
-
 .nav-menu a:hover {
   color: var(--color-deep-space-blue-500);
-  background: var(--color-deep-space-blue-50);
+  background: var(--icon-bg);
 }
 
-/* ── Theme toggle ─────────────────────────────────────────────── */
 .theme-toggle {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
   border-radius: 9999px;
-  border: 1px solid var(--color-slate-grey-100);
-  background: white;
-  color: var(--color-slate-grey-800);
+  border: 1px solid var(--border-color);
+  background: var(--glass-bg);
+  color: var(--text-secondary);
   cursor: pointer;
   font-family: "Rajdhani", sans-serif;
   font-weight: 700;
@@ -108,15 +93,14 @@
   transition: all 0.25s ease;
 }
 
-[data-theme="dark"] .theme-toggle {
-  background: var(--color-slate-grey-900);
-  border-color: var(--color-slate-grey-800);
-  color: var(--color-slate-grey-100);
+.theme-toggle:hover {
+  border-color: var(--color-deep-space-blue-500);
+  color: var(--color-deep-space-blue-500);
+  background: var(--icon-bg);
 }
 
-/* ── Hamburger Icon ── */
 .hamburger {
-  display: none; /* Hidden by default */
+  display: none;
   flex-direction: column;
   justify-content: space-around;
   width: 2rem;
@@ -129,50 +113,32 @@
 .hamburger span {
   width: 2rem;
   height: 2px;
-  background: var(--color-slate-grey-950);
+  background: var(--text-primary);
   border-radius: 10px;
   transition: all 0.3s linear;
 }
 
-[data-theme="dark"] .hamburger span {
-  background: white;
-}
-
-/* ── Mobile Logic ── */
 @media (max-width: 768px) {
-  .hamburger {
-    display: flex;
-  }
-
+  .hamburger { display: flex; }
+  
   .nav-menu {
     position: fixed;
     top: 0;
     right: -100%;
     width: 80%;
     height: 100vh;
-    background: white; /* Light mode default */
+    background: var(--bg-base); 
     flex-direction: column;
     justify-content: center;
     gap: 2rem;
     transition: right 0.4s ease;
     z-index: 55;
+    border-left: 1px solid var(--border-color);
   }
-
-  .nav-menu.open {
-    right: 0;
-  }
-
-  [data-theme="dark"] .nav-menu {
-    background: var(--color-slate-grey-950);
-  }
-
-  .toggle-label {
-    display: none;
-  }
+  .nav-menu.open { right: 0; }
+  .toggle-label { display: none; }
 }
 
 @media (min-width: 641px) {
-  .toggle-label {
-    display: inline;
-  }
+  .toggle-label { display: inline; }
 }
