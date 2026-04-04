@@ -7,40 +7,27 @@
   left: 0;
   width: 100%;
   z-index: 50;
-
-  /* Transparent at top */
   background: transparent;
   backdrop-filter: blur(0px);
   -webkit-backdrop-filter: blur(0px);
   border-bottom: 1px solid transparent;
-  box-shadow: none;
-
-  transition:
-    background 0.4s ease,
-    backdrop-filter 0.4s ease,
-    -webkit-backdrop-filter 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
+  transition: all 0.4s ease;
 }
 
-/* ── Scrolled state: frosted glass kicks in ───────────────────── */
+/* ── Scrolled state: frosted glass ───────────────────────────── */
 .main-header.scrolled {
-  background: rgba(255, 255, 255, 0.2);
-  /* background: var(--header-bg); */
+  /* Using your palette variables */
+  background: rgba(255, 255, 255, 0.2); 
   backdrop-filter: blur(20px) saturate(160%);
   -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow:
-    0 1px 0 var(--border-subtle),
-    0 4px 24px rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid var(--color-slate-grey-100);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
 }
 
-/* Extra depth shadow in dark mode */
 [data-theme="dark"] .main-header.scrolled {
-  background: rgba(0, 0, 0, 0.25);
-  box-shadow:
-    0 1px 0 rgba(78, 75, 78, 0.4),
-    0 4px 32px rgba(0, 0, 0, 0.45);
+  background: rgba(15, 19, 21, 0.7); /* Using Slate 950 with alpha */
+  border-bottom: 1px solid var(--color-slate-grey-800);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.45);
 }
 
 /* ── Inner layout ─────────────────────────────────────────────── */
@@ -60,15 +47,18 @@
   font-weight: 700;
   font-size: 1.25rem;
   letter-spacing: 0.05em;
-  color: var(--text-primary);
+  color: var(--color-slate-grey-950);
   transition: color 0.35s ease;
+}
+
+[data-theme="dark"] .logo-text {
+  color: white;
 }
 
 .logo-accent {
   font-family: "Rajdhani", sans-serif;
   font-weight: 700;
   font-size: 1.25rem;
-  letter-spacing: 0.05em;
   color: var(--color-deep-space-blue-500);
 }
 
@@ -85,18 +75,19 @@
   font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.15em;
-  color: var(--text-secondary);
-  text-decoration: none;
+  color: var(--color-slate-grey-800);
   padding: 0.5rem 0.75rem;
   border-radius: 0.5rem;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
+  transition: all 0.2s ease;
+}
+
+[data-theme="dark"] .nav-menu a {
+  color: var(--color-slate-grey-100);
 }
 
 .nav-menu a:hover {
   color: var(--color-deep-space-blue-500);
-  background: var(--icon-bg);
+  background: var(--color-deep-space-blue-50);
 }
 
 /* ── Theme toggle ─────────────────────────────────────────────── */
@@ -106,112 +97,82 @@
   gap: 0.5rem;
   padding: 0.5rem 0.875rem;
   border-radius: 9999px;
-  border: 1px solid var(--border-color);
-  background: var(--glass-bg);
-  color: var(--text-secondary);
+  border: 1px solid var(--color-slate-grey-100);
+  background: white;
+  color: var(--color-slate-grey-800);
   cursor: pointer;
   font-family: "Rajdhani", sans-serif;
   font-weight: 700;
   font-size: 0.7rem;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition:
-    border-color 0.25s ease,
-    color 0.25s ease,
-    background 0.25s ease;
-  white-space: nowrap;
+  transition: all 0.25s ease;
 }
 
-.theme-toggle:hover {
-  border-color: var(--color-deep-space-blue-500);
-  color: var(--color-deep-space-blue-500);
-  background: var(--icon-bg);
-}
-
-/* ── Responsive label ─────────────────────────────────────────── */
-.toggle-label {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .toggle-label {
-    display: inline;
-  }
-}
-
-.mobile-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+[data-theme="dark"] .theme-toggle {
+  background: var(--color-slate-grey-900);
+  border-color: var(--color-slate-grey-800);
+  color: var(--color-slate-grey-100);
 }
 
 /* ── Hamburger Icon ── */
 .hamburger {
-  display: flex;
+  display: none; /* Hidden by default */
   flex-direction: column;
   justify-content: space-around;
   width: 2rem;
   height: 1.25rem;
   background: transparent;
   border: none;
-  cursor: pointer;
-  padding: 0;
   z-index: 60;
 }
 
 .hamburger span {
   width: 2rem;
   height: 2px;
-  background: var(--text-primary);
+  background: var(--color-slate-grey-950);
   border-radius: 10px;
   transition: all 0.3s linear;
-  position: relative;
-  transform-origin: 1px;
 }
 
-/* Hamburger Animation */
-.hamburger.is-active span:first-child { transform: rotate(45deg); }
-.hamburger.is-active span:nth-child(2) { opacity: 0; }
-.hamburger.is-active span:last-child { transform: rotate(-45deg); }
+[data-theme="dark"] .hamburger span {
+  background: white;
+}
 
-/* ── Mobile Navigation Logic ── */
+/* ── Mobile Logic ── */
 @media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
   .nav-menu {
     position: fixed;
     top: 0;
-    right: -100%; /* Hidden off-screen */
+    right: -100%;
     width: 80%;
     height: 100vh;
-    background: var(--color-slate-grey-950);
+    background: white; /* Light mode default */
     flex-direction: column;
     justify-content: center;
     gap: 2rem;
-    transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
-    padding: 2rem;
+    transition: right 0.4s ease;
+    z-index: 55;
   }
 
   .nav-menu.open {
-    right: 0; /* Slide in */
+    right: 0;
   }
 
-  .nav-menu a {
-    font-size: 1.5rem; /* Larger links for touch */
-    width: 100%;
-    text-align: center;
+  [data-theme="dark"] .nav-menu {
+    background: var(--color-slate-grey-950);
   }
-}
 
-/* Hide Hamburger on Desktop */
-@media (min-width: 769px) {
-  .hamburger {
+  .toggle-label {
     display: none;
   }
 }
 
-/* Dark mode menu background tweak */
-[data-theme="light"] @media (max-width: 768px) {
-  .nav-menu {
-    background: white;
+@media (min-width: 641px) {
+  .toggle-label {
+    display: inline;
   }
 }
