@@ -27,7 +27,7 @@ export default function Header() {
 
   // Close menu when clicking a link
   const closeMenu = () => setMenuOpen(false);
-  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "light"));
 
   return (
     <header className={`main-header ${scrolled ? "scrolled" : ""} ${menuOpen ? "menu-active" : ""}`}>
