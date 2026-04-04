@@ -4,9 +4,9 @@ import "./Header.css";
 export default function Header() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
-      return (localStorage.getItem("nst-theme") as "dark" | "light") ?? "light";
+      return (localStorage.getItem("nst-theme") as "dark" | "light") ?? "dark";
     } catch {
-      return "light";
+      return "dark";
     }
   });
 
@@ -27,7 +27,7 @@ export default function Header() {
 
   // Close menu when clicking a link
   const closeMenu = () => setMenuOpen(false);
-  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "light"));
+  const toggleTheme = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
 
   return (
     <header className={`main-header ${scrolled ? "scrolled" : ""} ${menuOpen ? "menu-active" : ""}`}>
