@@ -4,9 +4,9 @@ import "./Header.css";
 export default function Header() {
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     try {
-      return (localStorage.getItem("nst-theme") as "dark" | "light") ?? "dark";
+      return (localStorage.getItem("nst-theme") as "dark" | "light") ?? "light";
     } catch {
-      return "dark";
+      return "light";
     }
   });
 
@@ -35,6 +35,7 @@ export default function Header() {
         <div className="logo">
           <span className="logo-text">NEXUS</span>
           <span className="logo-accent">SECUTECH</span>
+          <a href="#home"></a>
         </div>
 
 
