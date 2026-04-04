@@ -11,7 +11,7 @@ import CoreServices from "./Components/CoreServices";
 export default function App() {
   // Dark mode is the default
   const [theme] = useState<"dark" | "light">(() => {
-    return (localStorage.getItem("theme") as "dark" | "light") ?? "dark";
+    return (localStorage.getItem("theme") as "dark" | "light") ?? "light";
   });
 
   useEffect(() => {
