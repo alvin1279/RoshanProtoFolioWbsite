@@ -1,140 +1,97 @@
-@reference "../index.css";
-
-/* ── Base state: at the top of the page ───────────────────────── */
-.main-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  z-index: 50;
-
-  /* Transparent at top */
-  background: transparent;
-  backdrop-filter: blur(0px);
-  -webkit-backdrop-filter: blur(0px);
-  border-bottom: 1px solid transparent;
-  box-shadow: none;
-
-  transition:
-    background 0.4s ease,
-    backdrop-filter 0.4s ease,
-    -webkit-backdrop-filter 0.4s ease,
-    border-color 0.4s ease,
-    box-shadow 0.4s ease;
-}
-
-/* ── Scrolled state: frosted glass kicks in ───────────────────── */
-.main-header.scrolled {
-  background: rgba(255, 255, 255, 0.2);
-  /* background: var(--header-bg); */
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom: 1px solid var(--border-color);
-  box-shadow:
-    0 1px 0 var(--border-subtle),
-    0 4px 24px rgba(0, 0, 0, 0.12);
-}
-
-/* Extra depth shadow in dark mode */
-[data-theme="dark"] .main-header.scrolled {
-  background: rgba(0, 0, 0, 0.25);
-  box-shadow:
-    0 1px 0 rgba(78, 75, 78, 0.4),
-    0 4px 32px rgba(0, 0, 0, 0.45);
-}
-
-/* ── Inner layout ─────────────────────────────────────────────── */
-.header-flex {
-  max-width: 80rem;
-  margin: 0 auto;
-  padding: 0 1.5rem;
-  height: 5rem;
-  display: flex;
-  align-items: center;
+/* ── Mobile menu toggle button (hamburger) ───────────────────── */
+.mobile-menu-toggle {
+  display: none; /* hidden on desktop */
+  flex-direction: column;
   justify-content: space-between;
-}
-
-/* ── Logo ─────────────────────────────────────────────────────── */
-.logo-text {
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.05em;
-  color: var(--text-primary);
-  transition: color 0.35s ease;
-}
-
-.logo-accent {
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: 0.05em;
-  color: var(--color-deep-space-blue-500);
-}
-
-/* ── Nav ──────────────────────────────────────────────────────── */
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
-}
-
-.nav-menu a {
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 700;
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--text-secondary);
-  text-decoration: none;
-  padding: 0.5rem 0.75rem;
-  border-radius: 0.5rem;
-  transition:
-    color 0.2s ease,
-    background 0.2s ease;
-}
-
-.nav-menu a:hover {
-  color: var(--color-deep-space-blue-500);
-  background: var(--icon-bg);
-}
-
-/* ── Theme toggle ─────────────────────────────────────────────── */
-.theme-toggle {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0.875rem;
-  border-radius: 9999px;
-  border: 1px solid var(--border-color);
-  background: var(--glass-bg);
-  color: var(--text-secondary);
+  width: 24px;
+  height: 20px;
+  background: transparent;
+  border: none;
   cursor: pointer;
-  font-family: "Rajdhani", sans-serif;
-  font-weight: 700;
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition:
-    border-color 0.25s ease,
-    color 0.25s ease,
-    background 0.25s ease;
-  white-space: nowrap;
+  padding: 0;
+  z-index: 60;
 }
 
-.theme-toggle:hover {
-  border-color: var(--color-deep-space-blue-500);
-  color: var(--color-deep-space-blue-500);
-  background: var(--icon-bg);
+.hamburger-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
 }
 
-/* ── Responsive label ─────────────────────────────────────────── */
-.toggle-label {
-  display: none;
+.hamburger-line.open:nth-child(1) {
+  transform: translateY(9px) rotate(45deg);
+}
+.hamburger-line.open:nth-child(2) {
+  opacity: 0;
+}
+.hamburger-line.open:nth-child(3) {
+  transform: translateY(-9px) rotate(-45deg);
 }
 
-@media (min-width: 640px) {
-  .toggle-label {
-    display: inline;
+/* ── Responsive breakpoint (mobile & tablet) ─────────────────── */
+@media (max-width: 768px) {
+  .mobile-menu-toggle {
+    display: flex; /* show hamburger on small screens */
+  }
+
+  /* Navigation becomes a full‑screen overlay when open */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--header-bg);
+    backdrop-filter: blur(20px);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 40;
+  }
+
+  .nav-menu.mobile-open {
+    transform: translateX(0);
+  }
+
+  .nav-menu a {
+    font-size: 1.25rem;
+    padding: 0.75rem 1.5rem;
+  }
+
+  /* Keep theme toggle visible and adjust its position */
+  .theme-toggle {
+    position: relative;
+    z-index: 45;
+    margin-left: auto;
+    margin-right: 1rem;
+  }
+
+  /* Header flex layout for mobile */
+  .header-flex {
+    padding: 0 1rem;
+  }
+}
+
+/* Extra small screens (below 480px) – fine‑tune spacing */
+@media (max-width: 480px) {
+  .header-flex {
+    padding: 0 0.75rem;
+  }
+  .logo-text,
+  .logo-accent {
+    font-size: 1rem;
+  }
+  .theme-toggle {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.6rem;
+  }
+  .nav-menu a {
+    font-size: 1rem;
   }
 }

@@ -11,6 +11,7 @@ export default function Header() {
   });
 
   const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false); // 👈 new state
 
   // Sync data-theme attribute on <html>
   useEffect(() => {
@@ -22,13 +23,15 @@ export default function Header() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Run once on mount so a refresh mid-page looks right
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const toggle = () => setTheme((t) => (t === "dark" ? "light" : "dark"));
   const isDark = theme === "dark";
+
+  // Close mobile menu when a link is clicked
+  const closeMenu = () => setMobileMenuOpen(false);
 
   return (
     <header className={`main-header${scrolled ? " scrolled" : ""}`}>
@@ -38,11 +41,23 @@ export default function Header() {
           <span className="logo-accent">SECUTECH</span>
         </div>
 
-        <nav className="nav-menu">
-          <a href="#home">Home</a>
-          <a href="#services">Services</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
+        {/* Hamburger button – visible only on mobile */}
+        <button
+          className="mobile-menu-toggle"
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
+        >
+          <span className={`hamburger-line ${mobileMenuOpen ? "open" : ""}`} />
+          <span className={`hamburger-line ${mobileMenuOpen ? "open" : ""}`} />
+          <span className={`hamburger-line ${mobileMenuOpen ? "open" : ""}`} />
+        </button>
+
+        {/* Navigation – toggles open/close on mobile */}
+        <nav className={`nav-menu ${mobileMenuOpen ? "mobile-open" : ""}`}>
+          <a href="#home" onClick={closeMenu}>Home</a>
+          <a href="#services" onClick={closeMenu}>Services</a>
+          <a href="#about" onClick={closeMenu}>About</a>
+          <a href="#contact" onClick={closeMenu}>Contact</a>
         </nav>
 
         <button
